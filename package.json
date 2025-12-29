@@ -1,0 +1,17 @@
+{
+  "name": "pwa_music",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && firebase deploy --project gen-lang-client-0442427769"
+  },
+  "devDependencies": {
+    "firebase-tools": "^13.0.0",
+    "vite": "^7.2.4",
+    "vite-plugin-pwa": "^1.2.0"
+  }
+}
