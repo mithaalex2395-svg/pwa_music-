@@ -77,16 +77,16 @@ export class AudioManager {
         osc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
 
         // Energy affects harmonic richness and volume
-        let volume = 0.1;
+        let volume = 0.3; // Boosted from 0.1
         if (this.energy === 'low') {
             osc.type = 'sine';
-            volume = 0.05;
+            volume = 0.2; // Boosted from 0.05
         } else if (this.energy === 'medium') {
             osc.type = 'triangle';
-            volume = 0.1;
+            volume = 0.3; // Boosted from 0.1
         } else if (this.energy === 'high') {
             osc.type = 'sawtooth'; // More aggressive
-            volume = 0.15;
+            volume = 0.4; // Boosted from 0.15
         }
 
         osc.connect(gain);
@@ -113,6 +113,7 @@ export class AudioManager {
 
         // Play the first beat immediately
         this.playBeat(this.ctx.currentTime);
+        console.log(`[Audio] Rhythm started. Tempo: ${tempo} BPM`);
 
         this.rhythmTimer = setInterval(() => {
             if (!this.isPlaying) return;
